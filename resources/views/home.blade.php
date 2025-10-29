@@ -114,7 +114,7 @@
         text-align: left;
         padding-top: 220px;
         padding-bottom: 2rem;
-        padding-left: 0;
+        padding-left: 1.5rem;
         max-width: 600px;
         width: 100%;
         margin-left: 0;
@@ -122,7 +122,7 @@
     
     @media (min-width: 768px) {
         .hero-content {
-            padding-left: 1rem;
+            padding-left: 1.5rem;
         }
     }
     
@@ -140,66 +140,28 @@
         }
     }
     
-    .hero-content p {
-        font-size: 0.625rem;
-        color: rgba(255, 255, 255, 0.9);
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-    }
     
-    .hero-content h1 {
-        font-size: 1.25rem;
-        font-weight: 800;
-        line-height: 1.2;
-        color: #fff;
-        margin-bottom: 1.5rem;
-    }
     
     /* Responsive Typography - Tailles réduites */
     @media (min-width: 640px) {
-        .hero-content p {
-            font-size: 0.6875rem;
-        }
-        .hero-content h1 {
-            font-size: 1.5rem;
-        }
         .hero-content {
             padding-top: 240px;
         }
     }
     
     @media (min-width: 768px) {
-        .hero-content p {
-            font-size: 0.75rem;
-        }
-        .hero-content h1 {
-            font-size: 1.875rem;
-        }
         .hero-content {
             padding-top: 260px;
         }
     }
     
     @media (min-width: 1024px) {
-        .hero-content p {
-            font-size: 0.8125rem;
-        }
-        .hero-content h1 {
-            font-size: 2.25rem;
-        }
         .hero-content {
             padding-top: 280px;
         }
     }
     
     @media (min-width: 1280px) {
-        .hero-content p {
-            font-size: 0.875rem;
-        }
-        .hero-content h1 {
-            font-size: 2.75rem;
-        }
         .hero-content {
             padding-top: 300px;
         }
@@ -208,12 +170,7 @@
     @media (max-width: 640px) {
         .hero-content {
             padding-top: 100px;
-        }
-        .hero-content h1 {
-            font-size: 1.75rem;
-        }
-        .hero-content p {
-            font-size: 0.75rem;
+            padding-left: 4rem;
         }
     }
     
@@ -429,6 +386,7 @@
 @endpush
 
 @section('content')
+<!-- SECTION: Hero Slider - START -->
 <!-- Hero Slider Start -->
     <div class="banner-wrap">
         <div class="banner-slider">
@@ -436,10 +394,10 @@
         <div class="banner-slide bg1 active">
                 <div class="container mx-auto px-4">
                 <div class="hero-content">
-                    <p data-animation="fadeInDown" class="mb-2">L'AMOUR DES ANIMAUX</p>
-                    <h1 data-animation="flipInX" data-delay="0.8s">Faites ressortir le meilleur de votre chien</h1>
+                    <p data-animation="fadeInDown" class="mb-2 text-white/90 uppercase tracking-widest text-[9px] sm:text-[11px] md:text-xs lg:text-sm">L'AMOUR DES ANIMAUX</p>
+                    <h1 data-animation="flipInX" data-delay="0.8s" class="text-white font-extrabold leading-tight text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl mb-4 sm:mb-6">Faites ressortir le meilleur de votre chien</h1>
                     <div class="cta-btn" data-animation="fadeInUp" data-delay="1s">
-                        <a href="{{ route('about') }}" class="btn btn-style btn-primary">Voir plus</a>
+                        <a href="{{ route('about') }}" class="inline-block px-6 py-3 rounded-full font-semibold bg-red-500 text-white hover:bg-red-600 transition transform hover:-translate-y-0.5">Voir plus</a>
                         </div>
                     </div>
                 </div>
@@ -451,10 +409,10 @@
         <div class="banner-slide bg2">
         <div class="container mx-auto px-4">
                 <div class="hero-content max-w-3xl">
-                    <p data-animation="fadeInDown" class="mb-2">L'AMOUR DES ANIMAUX</p>
-                    <h1 data-animation="fadeInDown" data-delay="0.8s">L'endroit où être un animal de compagnie est tout simplement le meilleur</h1>
+                    <p data-animation="fadeInDown" class="mb-2 text-white/90 uppercase tracking-widest text-[9px] sm:text-[11px] md:text-xs lg:text-sm">L'AMOUR DES ANIMAUX</p>
+                    <h1 data-animation="fadeInDown" data-delay="0.8s" class="text-white font-extrabold leading-tight text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl mb-4 sm:mb-6">L'endroit où être un animal de compagnie est tout simplement le meilleur</h1>
                     <div class="cta-btn" data-animation="fadeInDown" data-delay="1s">
-                        <a href="{{ route('about') }}" class="btn btn-style btn-primary">Voir plus</a>
+                        <a href="{{ route('about') }}" class="inline-block px-6 py-3 rounded-full font-semibold bg-red-500 text-white hover:bg-red-600 transition transform hover:-translate-y-0.5">Voir plus</a>
                     </div>
                 </div>
             </div>
@@ -466,10 +424,10 @@
         <div class="banner-slide bg3">
         <div class="container mx-auto px-4">
                 <div class="hero-content max-w-3xl">
-                    <p data-animation="fadeInUp" class="mb-2">L'AMOUR DES ANIMAUX</p>
-                    <h1 data-animation="fadeInUp" data-delay="0.8s">Améliorer le monde un animal à la fois.</h1>
+                    <p data-animation="fadeInUp" class="mb-2 text-white/90 uppercase tracking-widest text-[9px] sm:text-[11px] md:text-xs lg:text-sm">L'AMOUR DES ANIMAUX</p>
+                    <h1 data-animation="fadeInUp" data-delay="0.8s" class="text-white font-extrabold leading-tight text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl mb-4 sm:mb-6">Améliorer le monde un animal à la fois.</h1>
                     <div class="cta-btn" data-animation="fadeInDown" data-delay="1s">
-                        <a href="{{ route('about') }}" class="btn btn-style btn-primary">Voir plus</a>
+                        <a href="{{ route('about') }}" class="inline-block px-6 py-3 rounded-full font-semibold bg-red-500 text-white hover:bg-red-600 transition transform hover:-translate-y-0.5">Voir plus</a>
                     </div>
                 </div>
             </div>
@@ -481,10 +439,10 @@
         <div class="banner-slide bg4">
         <div class="container mx-auto px-4">
                 <div class="hero-content max-w-3xl">
-                    <p data-animation="fadeInDown" class="mb-2">L'AMOUR DES ANIMAUX</p>
-                    <h1 data-animation="flipInX" data-delay="0.8s">Nous prendrons soin de vos animaux</h1>
+                    <p data-animation="fadeInDown" class="mb-2 text-white/90 uppercase tracking-widest text-[9px] sm:text-[11px] md:text-xs lg:text-sm">L'AMOUR DES ANIMAUX</p>
+                    <h1 data-animation="flipInX" data-delay="0.8s" class="text-white font-extrabold leading-tight text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl mb-4 sm:mb-6">Nous prendrons soin de vos animaux</h1>
                     <div class="cta-btn" data-animation="fadeInUp" data-delay="1s">
-                        <a href="{{ route('about') }}" class="btn btn-style btn-primary">Voir plus</a>
+                        <a href="{{ route('about') }}" class="inline-block px-6 py-3 rounded-full font-semibold bg-red-500 text-white hover:bg-red-600 transition transform hover:-translate-y-0.5">Voir plus</a>
                     </div>
                 </div>
             </div>
@@ -512,6 +470,64 @@
     </div>
                 </div>
 <!-- Hero Slider End -->
+
+<!-- SECTION: Hero Slider - END -->
+ 
+
+    <!-- SECTION: About - START -->
+    <section id="about" class="py-12 sm:py-16 lg:py-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div class="order-last lg:order-first">
+                    <div class="relative h-56 sm:h-72 md:h-80 lg:h-96 rounded-xl overflow-hidden shadow-xl">
+                        <img src="{{ asset('images/video.jpg') }}" alt="Vidéo présentation" class="w-full h-full object-cover object-center">
+                        <a href="https://player.vimeo.com/video/436935040" target="_blank" rel="noopener" class="absolute inset-0 flex items-center justify-center">
+                            <span class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/90 backdrop-blur text-red-500 shadow-lg">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 sm:w-8 sm:h-8 ml-1">
+                                    <path d="M8 5v14l11-7z" />
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:pl-6 order-first lg:order-last">
+                    <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-4">Nous les rendrons vraiment heureux</h3>
+                    <p class="text-gray-600 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
+
+                    <ul class="mt-6 space-y-3">
+                        <li class="flex items-start gap-3 text-gray-800">
+                            <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-500 text-white flex-none">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3-3a1 1 0 111.414-1.414l2.293 2.293 6.543-6.543a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                            <span>Toiletteur certifié</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-800">
+                            <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-500 text-white flex-none">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3-3a1 1 0 111.414-1.414l2.293 2.293 6.543-6.543a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                            <span>20 ans d'expérience</span>
+                        </li>
+                        <li class="flex items-start gap-3 text-gray-800">
+                            <span class="mt-0.5 inline-flex items-center justify-center w-5 h-5 rounded-full bg-red-500 text-white flex-none">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-3.5 h-3.5">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-7.25 7.25a1 1 0 01-1.414 0l-3-3a1 1 0 111.414-1.414l2.293 2.293 6.543-6.543a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                            <span>Amoureux des animaux</span>
+                        </li>
+                    </ul>
+
+                    <a href="{{ route('about') }}" class="inline-block mt-6 px-6 py-3 rounded-full font-semibold bg-red-500 text-white hover:bg-red-600 transition transform hover:-translate-y-0.5">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- SECTION: About - END -->
 @endsection
 
     @push('scripts')
