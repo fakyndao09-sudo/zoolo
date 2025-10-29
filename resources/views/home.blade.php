@@ -55,16 +55,16 @@
     @media (max-width: 640px) {
         .banner-slider,
         .banner-slide {
-            min-height: 100vh;
-            height: 100vh;
+            min-height: 50vh;
+            height: 50vh;
         }
     }
     
     @media (max-height: 600px) {
         .banner-slider,
         .banner-slide {
-            min-height: 100vh;
-            height: 100vh;
+            min-height: 50vh;
+            height: 50vh;
         }
     }
     
@@ -207,10 +207,10 @@
     
     @media (max-width: 640px) {
         .hero-content {
-            padding-top: 200px;
+            padding-top: 100px;
         }
         .hero-content h1 {
-            font-size: 2rem;
+            font-size: 1.75rem;
         }
         .hero-content p {
             font-size: 0.75rem;
