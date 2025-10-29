@@ -15,6 +15,28 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
     <style>
+        /* Mobile menu button - ensure it's clickable */
+        #navbar-toggle {
+            min-width: 44px;
+            min-height: 44px;
+            padding: 0.5rem;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+        
+        /* Mobile menu styles */
+        #mobile-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 40;
+            background-color: white;
+            padding: 0.5rem 1rem;
+        }
+        
         /* Header scroll styles */
         #site-header.scrolled .nav-link {
             color: rgb(55 65 81) !important; /* text-gray-700 */
@@ -89,7 +111,7 @@
     $hasHero = request()->routeIs('home') || request()->routeIs('about') || request()->routeIs('services') || request()->routeIs('contact');
     ?>
     <header id="site-header" class="fixed top-0 left-0 w-full z-50 {{ $hasHero ? 'bg-transparent' : 'bg-white shadow-sm' }} transition-colors duration-300">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
             <nav class="flex items-center justify-between py-3 sm:py-4 {{ $hasHero ? 'text-white' : '' }}">
                 <!-- Logo -->
                 <a href="{{ url('/') }}" class="flex items-center text-lg sm:text-xl font-bold {{ $hasHero ? 'text-white' : 'text-gray-900' }}">
@@ -98,8 +120,8 @@
                 </a>
 
                 <!-- Mobile menu button -->
-                <button id="navbar-toggle" class="lg:hidden focus:outline-none {{ $hasHero ? 'text-white' : 'text-gray-700' }}">
-                    <i class="fas fa-bars text-lg sm:text-xl"></i>
+                <button id="navbar-toggle" type="button" class="lg:hidden focus:outline-none relative z-50 {{ $hasHero ? 'text-white' : 'text-gray-700' }}" aria-label="Toggle menu">
+                    <i class="fas fa-bars text-lg sm:text-xl pointer-events-none"></i>
                 </button>
 
                 <!-- Navigation Links -->
@@ -136,13 +158,12 @@
                     </button>
                 </div>
             </nav>
-        </div>
-        
-        <!-- Mobile Menu -->
-        <div class="lg:hidden hidden bg-white py-2 px-4 shadow-md" id="mobile-menu">
-            <a href="{{ url('/') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Accueil</a>
-            <a href="{{ route('about') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">À propos</a>
-            <a href="{{ route('services') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Services</a>
+            
+            <!-- Mobile Menu -->
+            <div class="lg:hidden hidden bg-white shadow-md" id="mobile-menu">
+                <a href="{{ url('/') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Accueil</a>
+                <a href="{{ route('about') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">À propos</a>
+                <a href="{{ route('services') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Services</a>
             {{-- Dropdown Menu Mobile - Commenté --}}
             {{-- <div class="py-2 px-4">
                 <button class="flex items-center justify-between w-full text-gray-700 hover:text-red-500">
@@ -155,7 +176,8 @@
                     <a href="#" class="block py-2 text-gray-600 hover:text-red-500">Page 404</a>
                 </div>
             </div> --}}
-            <a href="{{ route('contact') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Contact</a>
+                <a href="{{ route('contact') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Contact</a>
+            </div>
         </div>
     </header>
 
@@ -241,24 +263,37 @@
     <!-- Scripts -->
     <script>
         // Mobile menu toggle
-        const menuToggle = document.getElementById('navbar-toggle');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileDropdown = document.getElementById('mobile-dropdown');
-        const dropdownToggle = mobileMenu?.querySelector('button');
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('navbar-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileDropdown = document.getElementById('mobile-dropdown');
+            const dropdownToggle = mobileMenu?.querySelector('button');
 
-        if (menuToggle && mobileMenu) {
-            menuToggle.addEventListener('click', () => {
-                mobileMenu.classList.toggle('hidden');
-            });
-        }
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    mobileMenu.classList.toggle('hidden');
+                });
+                
+                // Touch support for mobile devices
+                menuToggle.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    menuToggle.click();
+                }, { passive: false });
+            }
 
-        if (dropdownToggle && mobileDropdown) {
-            dropdownToggle.addEventListener('click', () => {
-                mobileDropdown.classList.toggle('hidden');
-                dropdownToggle.querySelector('i').classList.toggle('fa-chevron-down');
-                dropdownToggle.querySelector('i').classList.toggle('fa-chevron-up');
-            });
-        }
+            if (dropdownToggle && mobileDropdown) {
+                dropdownToggle.addEventListener('click', () => {
+                    mobileDropdown.classList.toggle('hidden');
+                    const icon = dropdownToggle.querySelector('i');
+                    if (icon) {
+                        icon.classList.toggle('fa-chevron-down');
+                        icon.classList.toggle('fa-chevron-up');
+                    }
+                });
+            }
+        });
 
         // Theme toggle
         const themeToggle = document.getElementById('theme-toggle');
