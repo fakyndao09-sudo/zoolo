@@ -14,30 +14,73 @@
     <!-- Tailwind CSS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
+    <style>
+        /* Header scroll styles */
+        #site-header.scrolled .nav-link {
+            color: rgb(55 65 81) !important; /* text-gray-700 */
+        }
+        
+        #site-header.scrolled .nav-link:hover {
+            color: rgb(239 68 68) !important; /* text-red-500 */
+        }
+        
+        #site-header.scrolled .nav-link.font-medium,
+        #site-header.scrolled .nav-link.text-red-500 {
+            color: rgb(239 68 68) !important; /* text-red-500 */
+        }
+        
+        #site-header.scrolled .nav-toggle {
+            color: rgb(55 65 81) !important; /* text-gray-700 */
+        }
+        
+        #site-header.scrolled .nav-toggle:hover {
+            color: rgb(239 68 68) !important; /* text-red-500 */
+        }
+        
+        #site-header.scrolled a[href*="/"]:first-child span:not(.text-red-500) {
+            color: rgb(17 24 39) !important; /* text-gray-900 */
+        }
+        
+        #site-header.scrolled input[type="text"] {
+            border-color: rgb(209 213 219) !important; /* border-gray-300 */
+        }
+        
+        #site-header.scrolled input[type="text"]::placeholder {
+            color: rgb(107 114 128) !important; /* placeholder-gray-500 */
+        }
+        
+        #site-header.scrolled #navbar-toggle {
+            color: rgb(55 65 81) !important; /* text-gray-700 */
+        }
+    </style>
+    
     @stack('styles')
 </head>
 <body class="font-sans antialiased">
     <!-- Header -->
-    <?php $isHome = request()->routeIs('home'); ?>
-    <header id="site-header" class="fixed top-0 left-0 w-full z-50 {{ $isHome ? 'bg-transparent' : 'bg-white shadow-sm' }} transition-colors duration-300">
+    <?php 
+    $isHome = request()->routeIs('home');
+    $hasHero = request()->routeIs('home') || request()->routeIs('about') || request()->routeIs('services') || request()->routeIs('contact');
+    ?>
+    <header id="site-header" class="fixed top-0 left-0 w-full z-50 {{ $hasHero ? 'bg-transparent' : 'bg-white shadow-sm' }} transition-colors duration-300">
         <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-            <nav class="flex items-center justify-between py-3 sm:py-4 {{ $isHome ? 'text-white' : '' }}">
+            <nav class="flex items-center justify-between py-3 sm:py-4 {{ $hasHero ? 'text-white' : '' }}">
                 <!-- Logo -->
-                <a href="{{ url('/') }}" class="flex items-center text-lg sm:text-xl font-bold {{ $isHome ? 'text-white' : 'text-gray-900' }}">
+                <a href="{{ url('/') }}" class="flex items-center text-lg sm:text-xl font-bold {{ $hasHero ? 'text-white' : 'text-gray-900' }}">
                     <i class="fas fa-dog text-red-500 mr-2 text-base sm:text-lg"></i>
                     <span>Puppy <span class="text-red-500">Care</span></span>
                 </a>
 
                 <!-- Mobile menu button -->
-                <button id="navbar-toggle" class="lg:hidden focus:outline-none {{ $isHome ? 'text-white' : 'text-gray-700' }}">
+                <button id="navbar-toggle" class="lg:hidden focus:outline-none {{ $hasHero ? 'text-white' : 'text-gray-700' }}">
                     <i class="fas fa-bars text-lg sm:text-xl"></i>
                 </button>
 
                 <!-- Navigation Links -->
                 <div class="hidden lg:flex items-center space-x-4 xl:space-x-6 2xl:space-x-8" id="navbar-menu">
-                    <a href="{{ url('/') }}" class="font-medium transition text-sm xl:text-base {{ $isHome && request()->is('/') ? 'text-red-500' : ($isHome ? 'text-white hover:text-red-400' : 'text-gray-700 hover:text-red-500') }}">Accueil</a>
-                    <a href="{{ route('about') }}" class="transition text-sm xl:text-base {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">À propos</a>
-                    <a href="{{ route('services') }}" class="transition text-sm xl:text-base {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">Services</a>
+                    <a href="{{ url('/') }}" class="nav-link font-medium transition text-sm xl:text-base {{ $isHome && request()->is('/') ? 'text-red-500' : ($hasHero ? 'text-white hover:text-red-400' : 'text-gray-700 hover:text-red-500') }}">Accueil</a>
+                    <a href="{{ route('about') }}" class="nav-link transition text-sm xl:text-base {{ request()->routeIs('about') ? 'text-red-500' : ($hasHero ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500') }}">À propos</a>
+                    <a href="{{ route('services') }}" class="nav-link transition text-sm xl:text-base {{ request()->routeIs('services') ? 'text-red-500' : ($hasHero ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500') }}">Services</a>
                     
                     {{-- Dropdown Menu - Commenté --}}
                     {{-- <div class="relative group">
@@ -51,18 +94,18 @@
                         </div>
                     </div> --}}
                     
-                    <a href="{{ route('contact') }}" class="transition text-sm xl:text-base {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">Contact</a>
+                    <a href="{{ route('contact') }}" class="nav-link transition text-sm xl:text-base {{ request()->routeIs('contact') ? 'text-red-500' : ($hasHero ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500') }}">Contact</a>
                     
                     <!-- Search Form -->
                     <form action="{{ route('search') }}" method="GET" class="flex ml-2 xl:ml-4">
-                        <input type="text" name="q" placeholder="Entrez un mot-clé..." class="px-3 xl:px-4 py-2 text-sm rounded-l-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent {{ $isHome ? 'bg-white placeholder-gray-400 text-gray-900 border border-white' : 'bg-white border border-gray-300 text-gray-900 placeholder-gray-500' }}" style="min-width: 150px; width: 150px;">
+                        <input type="text" name="q" placeholder="Entrez un mot-clé..." class="px-3 xl:px-4 py-2 text-sm rounded-l-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent {{ $hasHero ? 'bg-white placeholder-gray-400 text-gray-900 border border-white' : 'bg-white border border-gray-300 text-gray-900 placeholder-gray-500' }}" style="min-width: 150px; width: 150px;">
                         <button type="submit" class="px-3 xl:px-4 py-2 text-sm rounded-r-md transition bg-red-500 hover:bg-red-600 text-white font-medium">
                             Recherche
                         </button>
                     </form>
                     
                     <!-- Theme Toggle -->
-                    <button id="theme-toggle" class="ml-2 xl:ml-4 focus:outline-none {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">
+                    <button id="theme-toggle" class="nav-toggle ml-2 xl:ml-4 focus:outline-none {{ $hasHero ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">
                         <i class="fas fa-moon text-base"></i>
                     </button>
                 </div>
@@ -91,57 +134,88 @@
     </header>
 
     <!-- Page Content -->
-    <main class="{{ $isHome ? 'pt-0' : 'pt-20' }}">
+    <main class="{{ $hasHero ? 'pt-0' : 'pt-20' }}">
         @yield('content')
     </main>
 
     <!-- Footer -->
-    <footer class="bg-gray-900 text-white py-12 mt-16">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer class="relative bg-gray-900 text-white pt-16 pb-12 mt-16">
+        <!-- Courbe blanche fixe en haut -->
+        <div class="absolute top-0 left-0 w-full overflow-hidden" style="transform: translateY(-99.5%); z-index: 1; line-height: 0; pointer-events: none;">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 280" preserveAspectRatio="none" style="display: block; width: 100%; height: auto; margin: 0; padding: 0;">
+                <path fill="#ffffff" fill-opacity="1" d="M0,160L48,181.3C96,203,192,245,288,261.3C384,277,480,267,576,234.7C672,203,768,149,864,117.3C960,85,1056,75,1152,90.7C1248,107,1344,149,1392,170.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+            </svg>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                <!-- About Us -->
                 <div>
-                    <h3 class="text-xl font-bold mb-4">Puppy Care</h3>
-                    <p class="text-gray-400">Votre partenaire de confiance pour le bien-être de vos animaux de compagnie.</p>
+                    <h3 class="text-xl font-bold mb-4">À propos de nous</h3>
+                    <p class="text-gray-400 mb-4">Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere.</p>
+                    <div class="flex items-center space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-google-plus-g"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-github"></i></a>
+                    </div>
                 </div>
+                
+                <!-- Quick Link -->
                 <div>
                     <h4 class="text-lg font-semibold mb-4">Liens rapides</h4>
                     <ul class="space-y-2">
-                        <li><a href="{{ url('/') }}" class="text-gray-400 hover:text-white transition">Accueil</a></li>
-                        <li><a href="{{ route('about') }}" class="text-gray-400 hover:text-white transition">À propos</a></li>
+                        <li><a href="{{ route('about') }}" class="text-gray-400 hover:text-white transition">À propos de nous</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Nos clients</a></li>
                         <li><a href="{{ route('services') }}" class="text-gray-400 hover:text-white transition">Services</a></li>
-                        <li><a href="{{ route('blog') }}" class="text-gray-400 hover:text-white transition">Blog</a></li>
-                        <li><a href="{{ route('contact') }}" class="text-gray-400 hover:text-white transition">Contact</a></li>
+                        <li><a href="{{ route('blog') }}" class="text-gray-400 hover:text-white transition">Articles de blog</a></li>
+                        <li><a href="{{ route('contact') }}" class="text-gray-400 hover:text-white transition">Contactez-nous</a></li>
                     </ul>
                 </div>
+                
+                <!-- Contact Info -->
                 <div>
-                    <h4 class="text-lg font-semibold mb-4">Nos services</h4>
-                    <ul class="space-y-2">
-                        <li><a href="#" class="text-gray-400 hover:text-white transition">Garde d'animaux</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition">Toilettage</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition">Promenades</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition">Vétérinaire à domicile</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Contactez-nous</h4>
-                    <address class="not-italic text-gray-400">
-                        <p class="mb-2">123 Rue des Animaux</p>
-                        <p class="mb-2">75000 Paris, France</p>
-                        <p class="mb-2">Tél: +33 1 23 45 67 89</p>
-                        <p>Email: contact@puppycare.fr</p>
+                    <h4 class="text-lg font-semibold mb-4">Informations de contact</h4>
+                    <address class="not-italic text-gray-400 space-y-2">
+                        <p>10001, 5th Avenue, #32841 block, USA</p>
+                        <p>+1223 456 790</p>
+                        <p>info@example.com</p>
+                        <p>www.example.com</p>
                     </address>
                 </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
+                    <form class="mb-4">
+                        <div class="flex">
+                            <input type="email" placeholder="Adresse e-mail" class="flex-1 px-4 py-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-red-500 placeholder-gray-500">
+                            <button type="submit" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-r-md transition">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="text-gray-400 text-sm">Abonnez-vous à notre liste de diffusion et recevez les mises à jour dans votre boîte de réception.</p>
+                </div>
             </div>
+            
+            <!-- Copyright -->
             <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
-                <p>&copy; {{ date('Y') }} Puppy Care. Tous droits réservés.</p>
+                <p>&copy; 2021 Puppy Care. Tous droits réservés.</p>
             </div>
         </div>
+        
+        <!-- Scroll to Top Button -->
+        <button id="scroll-top" class="fixed bottom-8 right-8 w-12 h-12 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg transition-all duration-300 opacity-0 invisible flex items-center justify-center z-50">
+            <i class="fas fa-arrow-up"></i>
+        </button>
     </footer>
 
     <!-- Scripts -->
     <script>
         // Mobile menu toggle
-        const menuToggle = document.getElementById('menu-toggle');
+        const menuToggle = document.getElementById('navbar-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
         const mobileDropdown = document.getElementById('mobile-dropdown');
         const dropdownToggle = mobileMenu?.querySelector('button');
@@ -180,6 +254,54 @@
                     document.documentElement.classList.add('dark');
                     localStorage.theme = 'dark';
                 }
+            });
+        }
+
+        // Header scroll effect
+        const siteHeader = document.getElementById('site-header');
+        const hasHeroPage = {{ $hasHero ? 'true' : 'false' }};
+        
+        if (siteHeader && hasHeroPage) {
+            function handleScroll() {
+                if (window.pageYOffset > 50) {
+                    siteHeader.classList.remove('bg-transparent');
+                    siteHeader.classList.add('bg-white', 'shadow-sm');
+                    siteHeader.classList.add('scrolled');
+                } else {
+                    siteHeader.classList.add('bg-transparent');
+                    siteHeader.classList.remove('bg-white', 'shadow-sm');
+                    siteHeader.classList.remove('scrolled');
+                }
+            }
+            
+            // Check initial scroll position
+            handleScroll();
+            
+            // Listen to scroll events
+            window.addEventListener('scroll', handleScroll);
+        }
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scroll-top');
+        
+        if (scrollTopBtn) {
+            // Show/hide button based on scroll position
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollTopBtn.classList.remove('opacity-0', 'invisible');
+                    scrollTopBtn.classList.add('opacity-100', 'visible');
+                } else {
+                    scrollTopBtn.classList.add('opacity-0', 'invisible');
+                    scrollTopBtn.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            // Scroll to top on click
+            scrollTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
             });
         }
     </script>
