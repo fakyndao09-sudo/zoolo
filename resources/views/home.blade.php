@@ -15,6 +15,7 @@
         min-height: 100vh;
         width: 100%;
         overflow: hidden;
+        height: 100vh;
     }
     
     .banner-slide {
@@ -31,6 +32,40 @@
         visibility: hidden;
         transition: opacity 1s ease-in-out, visibility 1s ease-in-out;
         z-index: 1;
+    }
+    
+    /* Augmenter la taille du hero */
+    @media (min-width: 768px) {
+        .banner-slider,
+        .banner-slide {
+            min-height: 110vh;
+            height: 110vh;
+        }
+    }
+    
+    @media (min-width: 1024px) {
+        .banner-slider,
+        .banner-slide {
+            min-height: 105vh;
+            height: 105vh;
+        }
+    }
+    
+    /* Responsive Hero Height */
+    @media (max-width: 640px) {
+        .banner-slider,
+        .banner-slide {
+            min-height: 100vh;
+            height: 100vh;
+        }
+    }
+    
+    @media (max-height: 600px) {
+        .banner-slider,
+        .banner-slide {
+            min-height: 100vh;
+            height: 100vh;
+        }
     }
     
     .banner-slide.active {
@@ -75,11 +110,38 @@
         display: flex;
         flex-direction: column;
         justify-content: center;
-        padding-top: 100px;
+        align-items: flex-start;
+        text-align: left;
+        padding-top: 220px;
+        padding-bottom: 2rem;
+        padding-left: 0;
+        max-width: 600px;
+        width: 100%;
+        margin-left: 0;
+    }
+    
+    @media (min-width: 768px) {
+        .hero-content {
+            padding-left: 1rem;
+        }
+    }
+    
+    @media (min-width: 1024px) {
+        .hero-content {
+            padding-left: 6rem;
+            max-width: 650px;
+        }
+    }
+    
+    @media (min-width: 1280px) {
+        .hero-content {
+            padding-left: 7rem;
+            max-width: 700px;
+        }
     }
     
     .hero-content p {
-        font-size: 1.125rem;
+        font-size: 0.625rem;
         color: rgba(255, 255, 255, 0.9);
         margin-bottom: 0.5rem;
         text-transform: uppercase;
@@ -87,17 +149,132 @@
     }
     
     .hero-content h1 {
-        font-size: 3.5rem;
+        font-size: 1.25rem;
         font-weight: 800;
         line-height: 1.2;
         color: #fff;
-        margin-bottom: 2rem;
+        margin-bottom: 1.5rem;
     }
     
-    @media (max-width: 768px) {
-        .hero-content h1 {
-            font-size: 2.5rem;
+    /* Responsive Typography - Tailles réduites */
+    @media (min-width: 640px) {
+        .hero-content p {
+            font-size: 0.6875rem;
         }
+        .hero-content h1 {
+            font-size: 1.5rem;
+        }
+        .hero-content {
+            padding-top: 240px;
+        }
+    }
+    
+    @media (min-width: 768px) {
+        .hero-content p {
+            font-size: 0.75rem;
+        }
+        .hero-content h1 {
+            font-size: 1.875rem;
+        }
+        .hero-content {
+            padding-top: 260px;
+        }
+    }
+    
+    @media (min-width: 1024px) {
+        .hero-content p {
+            font-size: 0.8125rem;
+        }
+        .hero-content h1 {
+            font-size: 2.25rem;
+        }
+        .hero-content {
+            padding-top: 280px;
+        }
+    }
+    
+    @media (min-width: 1280px) {
+        .hero-content p {
+            font-size: 0.875rem;
+        }
+        .hero-content h1 {
+            font-size: 2.75rem;
+        }
+        .hero-content {
+            padding-top: 300px;
+        }
+    }
+    
+    @media (max-width: 640px) {
+        .hero-content {
+            padding-top: 180px;
+        }
+        .hero-content h1 {
+            font-size: 1.125rem;
+        }
+        .hero-content p {
+            font-size: 0.5625rem;
+        }
+    }
+    
+    /* Animations du HTML original */
+    @keyframes fadeInDown {
+        from {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes flipInX {
+        from {
+            opacity: 0;
+            transform: perspective(400px) rotateX(90deg);
+        }
+        to {
+            opacity: 1;
+            transform: perspective(400px) rotateX(0deg);
+        }
+    }
+    
+    /* Classes d'animation */
+    .hero-content [data-animation] {
+        opacity: 0;
+    }
+    
+    .banner-slide.active .hero-content [data-animation="fadeInDown"] {
+        animation: fadeInDown 0.8s ease-out forwards;
+    }
+    
+    .banner-slide.active .hero-content [data-animation="fadeInUp"] {
+        animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .banner-slide.active .hero-content [data-animation="flipInX"] {
+        animation: flipInX 0.8s ease-out forwards;
+    }
+    
+    /* Délais pour les animations */
+    .banner-slide.active .hero-content [data-delay="0.8s"] {
+        animation-delay: 0.8s;
+    }
+    
+    .banner-slide.active .hero-content [data-delay="1s"] {
+        animation-delay: 1s;
     }
     
     .btn-style {
@@ -124,8 +301,8 @@
         top: 50%;
         transform: translateY(-50%);
         z-index: 10;
-        width: 48px;
-        height: 48px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         background-color: #ef4444;
         color: white;
@@ -142,32 +319,65 @@
     }
     
     .banner-nav.left {
-        left: 2rem;
+        left: 1rem;
     }
     
     .banner-nav.right {
-        right: 2rem;
+        right: 1rem;
     }
     
-    .banner-nav.hidden {
-        display: none;
+    @media (min-width: 768px) {
+        .banner-nav {
+            width: 48px;
+            height: 48px;
+        }
+        .banner-nav.left {
+            left: 2rem;
+        }
+        .banner-nav.right {
+            right: 2rem;
+        }
+    }
+    
+    @media (min-width: 1024px) {
+        .banner-nav.left {
+            left: 4rem;
+        }
+        .banner-nav.right {
+            right: 4rem;
+        }
+    }
+    
+    @media (min-width: 1280px) {
+        .banner-nav.left {
+            left: 5rem;
+        }
+        .banner-nav.right {
+            right: 5rem;
+        }
     }
     
     @media (max-width: 768px) {
         .banner-nav {
-            display: none;
+            display: none !important;
         }
     }
     
     /* Dots navigation */
     .banner-dots {
         position: absolute;
-        bottom: 2rem;
+        bottom: 1rem;
         left: 50%;
         transform: translateX(-50%);
         z-index: 10;
         display: flex;
         gap: 0.5rem;
+    }
+    
+    @media (min-width: 768px) {
+        .banner-dots {
+            bottom: 2rem;
+        }
     }
     
     .banner-dot {
@@ -187,17 +397,17 @@
         border-radius: 5px;
     }
     
-    /* Shape SVG - Courbe en bas */
+    /* Shape SVG - Courbe en bas fixe */
     .shape {
         position: absolute;
         bottom: 0;
         left: 0;
         width: 100%;
         height: auto;
-        z-index: 6;
+        z-index: 3;
         pointer-events: none;
         line-height: 0;
-        margin-bottom: -1px;
+        margin-bottom: 0;
     }
     
     .shape svg {
@@ -218,30 +428,30 @@
 
 @section('content')
 <!-- Hero Slider Start -->
-<div class="banner-wrap">
-    <div class="banner-slider">
+    <div class="banner-wrap">
+        <div class="banner-slider">
         <!-- Hero Slide 1 -->
         <div class="banner-slide bg1 active">
-            <div class="container mx-auto px-4">
-                <div class="hero-content max-w-3xl">
-                    <p class="mb-2">L'AMOUR DES ANIMAUX</p>
-                    <h1>Faites ressortir le meilleur de votre chien</h1>
-                    <div class="cta-btn">
+                <div class="container mx-auto px-4">
+                <div class="hero-content">
+                    <p data-animation="fadeInDown" class="mb-2">L'AMOUR DES ANIMAUX</p>
+                    <h1 data-animation="flipInX" data-delay="0.8s">Faites ressortir le meilleur de votre chien</h1>
+                    <div class="cta-btn" data-animation="fadeInUp" data-delay="1s">
                         <a href="{{ route('about') }}" class="btn btn-style btn-primary">Voir plus</a>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="hero-overlay"></div>
+                <div class="hero-overlay"></div>
         </div>
         <!-- Hero Slide End -->
         
         <!-- Hero Slide 2 -->
         <div class="banner-slide bg2">
-            <div class="container mx-auto px-4">
+        <div class="container mx-auto px-4">
                 <div class="hero-content max-w-3xl">
-                    <p class="mb-2">L'AMOUR DES ANIMAUX</p>
-                    <h1>L'endroit où être un animal de compagnie est tout simplement le meilleur</h1>
-                    <div class="cta-btn">
+                    <p data-animation="fadeInDown" class="mb-2">L'AMOUR DES ANIMAUX</p>
+                    <h1 data-animation="fadeInDown" data-delay="0.8s">L'endroit où être un animal de compagnie est tout simplement le meilleur</h1>
+                    <div class="cta-btn" data-animation="fadeInDown" data-delay="1s">
                         <a href="{{ route('about') }}" class="btn btn-style btn-primary">Voir plus</a>
                     </div>
                 </div>
@@ -249,14 +459,14 @@
             <div class="hero-overlay"></div>
         </div>
         <!-- Hero Slide End -->
-        
+
         <!-- Hero Slide 3 -->
         <div class="banner-slide bg3">
-            <div class="container mx-auto px-4">
+        <div class="container mx-auto px-4">
                 <div class="hero-content max-w-3xl">
-                    <p class="mb-2">L'AMOUR DES ANIMAUX</p>
-                    <h1>Améliorer le monde un animal à la fois.</h1>
-                    <div class="cta-btn">
+                    <p data-animation="fadeInUp" class="mb-2">L'AMOUR DES ANIMAUX</p>
+                    <h1 data-animation="fadeInUp" data-delay="0.8s">Améliorer le monde un animal à la fois.</h1>
+                    <div class="cta-btn" data-animation="fadeInDown" data-delay="1s">
                         <a href="{{ route('about') }}" class="btn btn-style btn-primary">Voir plus</a>
                     </div>
                 </div>
@@ -264,14 +474,14 @@
             <div class="hero-overlay"></div>
         </div>
         <!-- Hero Slide End -->
-        
+
         <!-- Hero Slide 4 -->
         <div class="banner-slide bg4">
-            <div class="container mx-auto px-4">
+        <div class="container mx-auto px-4">
                 <div class="hero-content max-w-3xl">
-                    <p class="mb-2">L'AMOUR DES ANIMAUX</p>
-                    <h1>Nous prendrons soin de vos animaux</h1>
-                    <div class="cta-btn">
+                    <p data-animation="fadeInDown" class="mb-2">L'AMOUR DES ANIMAUX</p>
+                    <h1 data-animation="flipInX" data-delay="0.8s">Nous prendrons soin de vos animaux</h1>
+                    <div class="cta-btn" data-animation="fadeInUp" data-delay="1s">
                         <a href="{{ route('about') }}" class="btn btn-style btn-primary">Voir plus</a>
                     </div>
                 </div>
@@ -279,8 +489,8 @@
             <div class="hero-overlay"></div>
         </div>
         <!-- Hero Slide End -->
-    </div>
-    
+            </div>
+            
     <!-- Navigation Arrows -->
     <button class="banner-nav left hidden lg:flex" id="bannerPrev">
         <i class="fas fa-chevron-left"></i>
@@ -292,45 +502,63 @@
     <!-- Dots Navigation -->
     <div class="banner-dots" id="bannerDots"></div>
     
-    <!-- Shape SVG - Courbe en bas -->
+    <!-- Shape SVG - Courbe en bas fixe -->
     <div class="shape">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 280" preserveAspectRatio="none">
-            <path fill="#fff" fill-opacity="1" d="M0,160L48,181.3C96,203,192,245,288,261.3C384,277,480,267,576,234.7C672,203,768,149,864,117.3C960,85,1056,75,1152,90.7C1248,107,1344,149,1392,170.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
-                <animate attributeName="d" dur="20000ms" repeatCount="indefinite"
-                    values="M0,160L48,181.3C96,203,192,245,288,261.3C384,277,480,267,576,234.7C672,203,768,149,864,117.3C960,85,1056,75,1152,90.7C1248,107,1344,149,1392,170.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z; M0,160L48,181.3C96,203,192,245,288,234.7C384,224,480,160,576,133.3C672,107,768,117,864,138.7C960,160,1056,192,1152,197.3C1248,203,1344,181,1392,170.7L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z; M0,64L48,74.7C96,85,192,107,288,133.3C384,160,480,192,576,170.7C672,149,768,75,864,80C960,85,1056,171,1152,181.3C1248,192,1344,128,1392,96L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z; M0,160L48,181.3C96,203,192,245,288,261.3C384,277,480,267,576,234.7C672,203,768,149,864,117.3C960,85,1056,75,1152,90.7C1248,107,1344,149,1392,170.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z;" />
-            </path>
+            <path fill="#fff" fill-opacity="1" d="M0,160L48,181.3C96,203,192,245,288,261.3C384,277,480,267,576,234.7C672,203,768,149,864,117.3C960,85,1056,75,1152,90.7C1248,107,1344,149,1392,170.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
         </svg>
     </div>
-</div>
+                </div>
 <!-- Hero Slider End -->
 @endsection
 
-@push('scripts')
-<script>
-document.addEventListener('DOMContentLoaded', function () {
+    @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
     // Hero Slider
-    const slides = Array.from(document.querySelectorAll('.banner-slide'));
-    const prevBtn = document.getElementById('bannerPrev');
-    const nextBtn = document.getElementById('bannerNext');
-    const dotsContainer = document.getElementById('bannerDots');
+            const slides = Array.from(document.querySelectorAll('.banner-slide'));
+            const prevBtn = document.getElementById('bannerPrev');
+            const nextBtn = document.getElementById('bannerNext');
+            const dotsContainer = document.getElementById('bannerDots');
     let currentIndex = 0;
-    let autoTimer;
+            let autoTimer;
 
-    // Create dots
-    slides.forEach((_, i) => {
-        const dot = document.createElement('button');
-        dot.className = 'banner-dot';
-        dot.setAttribute('aria-label', `Aller à la diapositive ${i+1}`);
+            // Create dots
+            slides.forEach((_, i) => {
+                const dot = document.createElement('button');
+                dot.className = 'banner-dot';
+                dot.setAttribute('aria-label', `Aller à la diapositive ${i+1}`);
         dot.addEventListener('click', () => goToSlide(i));
-        dotsContainer.appendChild(dot);
+                dotsContainer.appendChild(dot);
     });
 
     const updateSlide = () => {
-        slides.forEach((slide, i) => {
-            slide.classList.toggle('active', i === currentIndex);
+        // Réinitialiser toutes les animations
+        slides.forEach((slide) => {
+            slide.classList.remove('active');
+            const animatedElements = slide.querySelectorAll('[data-animation]');
+            animatedElements.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight; // Force reflow
+                el.style.animation = null;
+            });
         });
         
-        const dots = dotsContainer.querySelectorAll('.banner-dot');
+        // Activer le slide courant
+        const currentSlide = slides[currentIndex];
+        currentSlide.classList.add('active');
+        
+        // Réinitialiser les animations pour qu'elles se relancent
+        setTimeout(() => {
+            const animatedElements = currentSlide.querySelectorAll('[data-animation]');
+            animatedElements.forEach(el => {
+                el.style.animation = 'none';
+                el.offsetHeight; // Force reflow
+                el.style.animation = null;
+            });
+        }, 50);
+        
+                const dots = dotsContainer.querySelectorAll('.banner-dot');
         dots.forEach((dot, i) => {
             dot.classList.toggle('active', i === currentIndex);
         });
@@ -349,26 +577,43 @@ document.addEventListener('DOMContentLoaded', function () {
     nextBtn?.addEventListener('click', nextSlide);
 
     const startAuto = () => {
-        autoTimer = setInterval(nextSlide, 5000);
+        if (autoTimer) {
+            clearInterval(autoTimer);
+        }
+        autoTimer = setInterval(() => {
+            nextSlide();
+        }, 5000);
     };
 
     const stopAuto = () => {
-        clearInterval(autoTimer);
+        if (autoTimer) {
+            clearInterval(autoTimer);
+            autoTimer = null;
+        }
     };
 
     const restartAuto = () => {
         stopAuto();
-        startAuto();
+        setTimeout(() => {
+            startAuto();
+        }, 100);
     };
 
     // Pause on hover
     const slider = document.querySelector('.banner-slider');
-    slider?.addEventListener('mouseenter', stopAuto);
-    slider?.addEventListener('mouseleave', startAuto);
+    if (slider) {
+        slider.addEventListener('mouseenter', stopAuto);
+        slider.addEventListener('mouseleave', startAuto);
+    }
 
+    // Initialiser le slider
     updateSlide();
-    startAuto();
     
+    // Démarrer l'auto-play après un court délai
+    setTimeout(() => {
+        startAuto();
+    }, 500);
+
     // Mobile menu toggle
     const navbarToggle = document.getElementById('navbar-toggle');
     const mobileMenu = document.getElementById('mobile-menu');
@@ -388,6 +633,6 @@ document.addEventListener('DOMContentLoaded', function () {
             mobileDropdown.classList.toggle('hidden');
         });
     }
-});
-</script>
-@endpush
+        });
+    </script>
+    @endpush

@@ -20,50 +20,50 @@
     <!-- Header -->
     <?php $isHome = request()->routeIs('home'); ?>
     <header id="site-header" class="fixed top-0 left-0 w-full z-50 {{ $isHome ? 'bg-transparent' : 'bg-white shadow-sm' }} transition-colors duration-300">
-        <div class="container mx-auto px-4">
-            <nav class="flex items-center justify-between py-4 {{ $isHome ? 'text-white' : '' }}">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center justify-between py-3 sm:py-4 {{ $isHome ? 'text-white' : '' }}">
                 <!-- Logo -->
-                <a href="{{ url('/') }}" class="flex items-center text-xl font-bold {{ $isHome ? 'text-white' : 'text-gray-900' }}">
-                    <i class="fas fa-dog text-red-500 mr-2"></i>
+                <a href="{{ url('/') }}" class="flex items-center text-lg sm:text-xl font-bold {{ $isHome ? 'text-white' : 'text-gray-900' }}">
+                    <i class="fas fa-dog text-red-500 mr-2 text-base sm:text-lg"></i>
                     <span>Puppy <span class="text-red-500">Care</span></span>
                 </a>
 
                 <!-- Mobile menu button -->
                 <button id="navbar-toggle" class="lg:hidden focus:outline-none {{ $isHome ? 'text-white' : 'text-gray-700' }}">
-                    <i class="fas fa-bars text-xl"></i>
+                    <i class="fas fa-bars text-lg sm:text-xl"></i>
                 </button>
 
                 <!-- Navigation Links -->
-                <div class="hidden lg:flex items-center space-x-6 xl:space-x-8" id="navbar-menu">
-                    <a href="{{ url('/') }}" class="font-medium transition {{ $isHome && request()->is('/') ? 'text-red-500' : ($isHome ? 'text-white hover:text-red-400' : 'text-gray-700 hover:text-red-500') }}">Accueil</a>
-                    <a href="{{ route('about') }}" class="transition {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">À propos</a>
-                    <a href="{{ route('services') }}" class="transition {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">Services</a>
+                <div class="hidden lg:flex items-center space-x-4 xl:space-x-6 2xl:space-x-8" id="navbar-menu">
+                    <a href="{{ url('/') }}" class="font-medium transition text-sm xl:text-base {{ $isHome && request()->is('/') ? 'text-red-500' : ($isHome ? 'text-white hover:text-red-400' : 'text-gray-700 hover:text-red-500') }}">Accueil</a>
+                    <a href="{{ route('about') }}" class="transition text-sm xl:text-base {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">À propos</a>
+                    <a href="{{ route('services') }}" class="transition text-sm xl:text-base {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">Services</a>
                     
-                    <!-- Dropdown Menu -->
-                    <div class="relative group">
-                        <button class="flex items-center transition {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">
+                    {{-- Dropdown Menu - Commenté --}}
+                    {{-- <div class="relative group">
+                        <button class="flex items-center transition text-sm xl:text-base {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">
                             Pages <i class="fas fa-angle-down ml-1 text-xs"></i>
                         </button>
                         <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 hidden group-hover:block z-50">
-                            <a href="{{ route('blog') }}" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Articles de blog</a>
-                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Article unique</a>
-                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Page 404</a>
+                            <a href="{{ route('blog') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Articles de blog</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Article unique</a>
+                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Page 404</a>
                         </div>
-                    </div>
+                    </div> --}}
                     
-                    <a href="{{ route('contact') }}" class="transition {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">Contact</a>
+                    <a href="{{ route('contact') }}" class="transition text-sm xl:text-base {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">Contact</a>
                     
                     <!-- Search Form -->
-                    <form action="{{ route('search') }}" method="GET" class="flex ml-4">
-                        <input type="text" name="q" placeholder="Entrez un mot-clé..." class="px-4 py-2 rounded-l-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent {{ $isHome ? 'bg-white placeholder-gray-400 text-gray-900 border border-white' : 'bg-white border border-gray-300 text-gray-900 placeholder-gray-500' }}" style="min-width: 200px;">
-                        <button type="submit" class="px-4 py-2 rounded-r-md transition bg-red-500 hover:bg-red-600 text-white font-medium">
+                    <form action="{{ route('search') }}" method="GET" class="flex ml-2 xl:ml-4">
+                        <input type="text" name="q" placeholder="Entrez un mot-clé..." class="px-3 xl:px-4 py-2 text-sm rounded-l-md focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-transparent {{ $isHome ? 'bg-white placeholder-gray-400 text-gray-900 border border-white' : 'bg-white border border-gray-300 text-gray-900 placeholder-gray-500' }}" style="min-width: 150px; width: 150px;">
+                        <button type="submit" class="px-3 xl:px-4 py-2 text-sm rounded-r-md transition bg-red-500 hover:bg-red-600 text-white font-medium">
                             Recherche
                         </button>
                     </form>
                     
                     <!-- Theme Toggle -->
-                    <button id="theme-toggle" class="ml-4 focus:outline-none {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">
-                        <i class="fas fa-moon"></i>
+                    <button id="theme-toggle" class="ml-2 xl:ml-4 focus:outline-none {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">
+                        <i class="fas fa-moon text-base"></i>
                     </button>
                 </div>
             </nav>
@@ -74,7 +74,8 @@
             <a href="{{ url('/') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Accueil</a>
             <a href="{{ route('about') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">À propos</a>
             <a href="{{ route('services') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Services</a>
-            <div class="py-2 px-4">
+            {{-- Dropdown Menu Mobile - Commenté --}}
+            {{-- <div class="py-2 px-4">
                 <button class="flex items-center justify-between w-full text-gray-700 hover:text-red-500">
                     <span>Pages</span>
                     <i class="fas fa-angle-down text-xs"></i>
@@ -84,7 +85,7 @@
                     <a href="#" class="block py-2 text-gray-600 hover:text-red-500">Article unique</a>
                     <a href="#" class="block py-2 text-gray-600 hover:text-red-500">Page 404</a>
                 </div>
-            </div>
+            </div> --}}
             <a href="{{ route('contact') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Contact</a>
         </div>
     </header>
