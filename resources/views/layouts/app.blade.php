@@ -52,6 +52,32 @@
         #site-header.scrolled #navbar-toggle {
             color: rgb(55 65 81) !important; /* text-gray-700 */
         }
+        
+        /* Footer curve styles */
+        footer .shape {
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            width: 100%;
+            height: auto;
+            z-index: 3;
+            pointer-events: none;
+            line-height: 0;
+        }
+        
+        footer .shape svg {
+            display: block;
+            width: 100%;
+            height: auto;
+            vertical-align: bottom;
+            margin: 0;
+            padding: 0;
+        }
+        
+        footer .shape svg path {
+            fill: currentColor;
+            fill-opacity: 1;
+        }
     </style>
     
     @stack('styles')
@@ -139,11 +165,11 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative bg-gray-900 text-white pt-16 pb-12 mt-16">
+    <footer class="relative bg-black text-white pb-4 mt-24" style="padding-top: 4rem;">
         <!-- Courbe blanche fixe en haut -->
-        <div class="absolute top-0 left-0 w-full overflow-hidden" style="transform: translateY(-99.5%); z-index: 1; line-height: 0; pointer-events: none;">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 280" preserveAspectRatio="none" style="display: block; width: 100%; height: auto; margin: 0; padding: 0;">
-                <path fill="#ffffff" fill-opacity="1" d="M0,160L48,181.3C96,203,192,245,288,261.3C384,277,480,267,576,234.7C672,203,768,149,864,117.3C960,85,1056,75,1152,90.7C1248,107,1344,149,1392,170.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        <div class="shape">
+            <svg class="text-black" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 280" preserveAspectRatio="none">
+                <path fill="currentColor" fill-opacity="1" d="M0,160L48,181.3C96,203,192,245,288,261.3C384,277,480,267,576,234.7C672,203,768,149,864,117.3C960,85,1056,75,1152,90.7C1248,107,1344,149,1392,170.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
             </svg>
         </div>
         
@@ -201,7 +227,7 @@
             </div>
             
             <!-- Copyright -->
-            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500 text-sm">
+            <div class="border-t border-gray-800 mt-8 pt-6 text-center text-gray-500 text-sm">
                 <p>&copy; 2021 Puppy Care. Tous droits réservés.</p>
             </div>
         </div>
