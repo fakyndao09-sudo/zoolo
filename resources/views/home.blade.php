@@ -773,23 +773,50 @@
                         </div>
                         <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Ce que nos clients pensent de nous</h3>
                     </div>
-                    <p class="text-gray-600 leading-relaxed mb-6">“Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit beatae laudantium voluptate rem ullam dolore nisi voluptatibus esse quasi, doloribus tempora.”</p>
-
-                    <!-- Témoignage Item -->
-                    <div class="flex items-center gap-4">
-                        <img src="{{ asset('images/testi1.jpg') }}" alt="Client" class="w-12 h-12 rounded-full object-cover">
-                        <div>
-                            <h4 class="font-semibold text-gray-900">John Wilson</h4>
-                            <p class="text-gray-500 text-sm">Client heureux</p>
+                    <div id="testimonialsSlider" class="relative">
+                        <!-- Slides -->
+                        <div class="space-y-4">
+                            <!-- Slide 1 -->
+                            <div class="testimonial-slide" data-index="0">
+                                <p class="text-gray-600 leading-relaxed mb-6">“Lorem ipsum dolor sit amet consectetur adipisicing elit. Velit beatae laudantium voluptate rem ullam dolore nisi voluptatibus esse quasi, doloribus tempora.”</p>
+                                <div class="flex items-center gap-4">
+                                    <img src="{{ asset('images/testi1.jpg') }}" alt="Client" class="w-12 h-12 rounded-full object-cover">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">John Wilson</h4>
+                                        <p class="text-gray-500 text-sm">Client heureux</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 2 -->
+                            <div class="testimonial-slide hidden" data-index="1">
+                                <p class="text-gray-600 leading-relaxed mb-6">“Service exceptionnel et équipe attentionnée. Mon animal se sent toujours en sécurité et heureux.”</p>
+                                <div class="flex items-center gap-4">
+                                    <img src="{{ asset('images/testi2.jpg') }}" alt="Cliente" class="w-12 h-12 rounded-full object-cover">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Julia Sakura</h4>
+                                        <p class="text-gray-500 text-sm">Cliente satisfaite</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Slide 3 -->
+                            <div class="testimonial-slide hidden" data-index="2">
+                                <p class="text-gray-600 leading-relaxed mb-6">“Professionnels, à l’écoute et très doux avec les animaux. Je recommande sans hésiter !”</p>
+                                <div class="flex items-center gap-4">
+                                    <img src="{{ asset('images/testi3.jpg') }}" alt="Client" class="w-12 h-12 rounded-full object-cover">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Roy Mmdson</h4>
+                                        <p class="text-gray-500 text-sm">Propriétaire d’un chien</p>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Indicateurs (statique) -->
-                    <div class="flex items-center gap-2 mt-6">
-                        <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-gray-300"></span>
+                        <!-- Indicateurs -->
+                        <div id="testimonialsDots" class="flex items-center gap-2 mt-6">
+                            <button aria-label="Aller au témoignage 1" class="dot w-2.5 h-2.5 rounded-full bg-red-500"></button>
+                            <button aria-label="Aller au témoignage 2" class="dot w-2.5 h-2.5 rounded-full bg-gray-300"></button>
+                            <button aria-label="Aller au témoignage 3" class="dot w-2.5 h-2.5 rounded-full bg-gray-300"></button>
+                        </div>
                     </div>
                 </div>
 
@@ -911,6 +938,58 @@
     setTimeout(() => {
         startAuto();
     }, 500);
+
+    // Testimonials Slider (auto)
+    const tSlides = Array.from(document.querySelectorAll('.testimonial-slide'));
+    const tDots = Array.from(document.querySelectorAll('#testimonialsDots .dot'));
+    let tIndex = 0;
+    let tTimer = null;
+
+    const showTestimonial = (index) => {
+        if (tSlides.length === 0) return;
+        tSlides.forEach((slide, i) => {
+            slide.classList.toggle('hidden', i !== index);
+        });
+        tDots.forEach((dot, i) => {
+            dot.classList.toggle('bg-red-500', i === index);
+            dot.classList.toggle('bg-gray-300', i !== index);
+        });
+    };
+
+    const nextTestimonial = () => {
+        tIndex = (tIndex + 1) % tSlides.length;
+        showTestimonial(tIndex);
+    };
+
+    const startTestimonialsAuto = () => {
+        if (tTimer) clearInterval(tTimer);
+        if (tSlides.length > 1) {
+            tTimer = setInterval(nextTestimonial, 5000);
+        }
+    };
+
+    const stopTestimonialsAuto = () => {
+        if (tTimer) {
+            clearInterval(tTimer);
+            tTimer = null;
+        }
+    };
+
+    tDots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            tIndex = i;
+            showTestimonial(tIndex);
+            startTestimonialsAuto();
+        });
+    });
+
+    const tContainer = document.getElementById('testimonialsSlider');
+    if (tContainer) {
+        tContainer.addEventListener('mouseenter', stopTestimonialsAuto);
+        tContainer.addEventListener('mouseleave', startTestimonialsAuto);
+        showTestimonial(tIndex);
+        startTestimonialsAuto();
+    }
 
     // Mobile menu is handled globally in the layout script
         });
