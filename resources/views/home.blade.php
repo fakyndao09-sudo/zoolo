@@ -98,7 +98,7 @@
         bottom: 0;
         width: 100%;
         height: 100%;
-        background: rgba(0, 0, 0, 0.35);
+        background: rgba(0, 0, 0, 0.45);
         z-index: 3;
         pointer-events: none;
     }
@@ -207,13 +207,13 @@
     
     @media (max-width: 640px) {
         .hero-content {
-            padding-top: 180px;
+            padding-top: 200px;
         }
         .hero-content h1 {
-            font-size: 1.125rem;
+            font-size: 2rem;
         }
         .hero-content p {
-            font-size: 0.5625rem;
+            font-size: 0.75rem;
         }
     }
     
@@ -359,7 +359,9 @@
     
     @media (max-width: 768px) {
         .banner-nav {
-            display: none !important;
+            display: flex !important;
+            width: 40px;
+            height: 40px;
         }
     }
     
@@ -614,25 +616,7 @@
         startAuto();
     }, 500);
 
-    // Mobile menu toggle
-    const navbarToggle = document.getElementById('navbar-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-    
-    if (navbarToggle && mobileMenu) {
-        navbarToggle.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-    }
-    
-    // Mobile dropdown toggle
-    const mobileDropdownBtn = document.querySelector('#mobile-menu button');
-    const mobileDropdown = document.getElementById('mobile-dropdown');
-    
-    if (mobileDropdownBtn && mobileDropdown) {
-        mobileDropdownBtn.addEventListener('click', () => {
-            mobileDropdown.classList.toggle('hidden');
-        });
-    }
+    // Mobile menu is handled globally in the layout script
         });
     </script>
     @endpush
