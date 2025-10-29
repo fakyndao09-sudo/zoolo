@@ -1,0 +1,8 @@
+Will not apply HSTS. The HSTS database must be a regular and non-world-writable file.
+ERROR: could not open HSTS store at '/home/fdd/.wget-hsts'. HSTS will be disabled.
+--2025-10-29 10:51:42--  https://images.unsplash.com/photo-1583511655826-057004d7f50a?ixlib=rb-4.0.3
+Résolution de images.unsplash.com (images.unsplash.com)… 199.232.58.208, 2a04:4e42:4b::720
+Connexion à images.unsplash.com (images.unsplash.com)|199.232.58.208|:443… connecté.
+requête HTTP transmise, en attente de la réponse… 404 Not Found
+2025-10-29 10:51:42 erreur 404 : Not Found.
+
