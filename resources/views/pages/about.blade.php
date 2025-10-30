@@ -261,5 +261,5 @@
 <!-- SECTION: Testimonials - END -->
 
 <!-- SECTION: Spacer before footer - START -->
-<div class="py-6"></div>
+<div class="py-12"></div>
 <!-- SECTION: Spacer before footer - END -->

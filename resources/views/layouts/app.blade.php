@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Puppy Care - Soins pour Animaux de Compagnie')</title>
+    <link rel="icon" href="{{ asset('dog.png') }}" type="image/png">
     
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200;0,300;0,400;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -14,7 +15,7 @@
     <!-- Tailwind CSS -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     
-    <style>
+     <style>
         /* Mobile menu button - ensure it's clickable */
         #navbar-toggle {
             min-width: 44px;
@@ -46,7 +47,6 @@
             color: rgb(239 68 68) !important; /* text-red-500 */
         }
         
-        #site-header.scrolled .nav-link.font-medium,
         #site-header.scrolled .nav-link.text-red-500 {
             color: rgb(239 68 68) !important; /* text-red-500 */
         }
@@ -110,76 +110,7 @@
     $isHome = request()->routeIs('home');
     $hasHero = request()->routeIs('home') || request()->routeIs('about') || request()->routeIs('services') || request()->routeIs('contact');
     ?>
-    <header id="site-header" class="fixed top-0 left-0 w-full z-50 {{ $hasHero ? 'bg-transparent' : 'bg-white shadow-sm' }} transition-colors duration-300">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <nav class="flex items-center justify-between py-3 sm:py-4 {{ $hasHero ? 'text-white' : '' }}">
-                <!-- Logo -->
-                <a href="{{ url('/') }}" class="flex items-center text-lg sm:text-xl font-bold {{ $hasHero ? 'text-white' : 'text-gray-900' }}">
-                    <i class="fas fa-dog text-red-500 mr-2 text-base sm:text-lg"></i>
-                    <span>Puppy <span class="text-red-500">Care</span></span>
-                </a>
-
-                <!-- Mobile menu button -->
-                <button id="navbar-toggle" type="button" class="lg:hidden focus:outline-none relative z-50 {{ $hasHero ? 'text-white' : 'text-gray-700' }}" aria-label="Toggle menu">
-                    <i class="fas fa-bars text-lg sm:text-xl pointer-events-none"></i>
-                </button>
-
-                <!-- Navigation Links -->
-                <div class="hidden lg:flex items-center space-x-4 xl:space-x-6 2xl:space-x-8" id="navbar-menu">
-                    <a href="{{ url('/') }}" class="nav-link font-medium transition text-sm xl:text-base {{ $isHome && request()->is('/') ? 'text-red-500' : ($hasHero ? 'text-white hover:text-red-400' : 'text-gray-700 hover:text-red-500') }}">Accueil</a>
-                    <a href="{{ route('about') }}" class="nav-link transition text-sm xl:text-base {{ request()->routeIs('about') ? 'text-red-500' : ($hasHero ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500') }}">À propos</a>
-                    <a href="{{ route('services') }}" class="nav-link transition text-sm xl:text-base {{ request()->routeIs('services') ? 'text-red-500' : ($hasHero ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500') }}">Services</a>
-                    
-                    {{-- Dropdown Menu - Commenté --}}
-                    {{-- <div class="relative group">
-                        <button class="flex items-center transition text-sm xl:text-base {{ $isHome ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">
-                            Pages <i class="fas fa-angle-down ml-1 text-xs"></i>
-                        </button>
-                        <div class="absolute left-0 mt-2 w-48 bg-white rounded-md shadow-lg py-2 hidden group-hover:block z-50">
-                            <a href="{{ route('blog') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Articles de blog</a>
-                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Article unique</a>
-                            <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Page 404</a>
-                        </div>
-                    </div> --}}
-                    
-                    <a href="{{ route('contact') }}" class="nav-link transition text-sm xl:text-base {{ request()->routeIs('contact') ? 'text-red-500' : ($hasHero ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500') }}">Contact</a>
-                    
-                    <!-- Search Form -->
-                    <form action="{{ route('search') }}" method="GET" class="flex items-stretch ml-2 xl:ml-4 rounded-full overflow-hidden {{ $hasHero ? 'bg-white border border-white' : 'bg-white border border-gray-300' }} shadow-sm">
-                        <input type="text" name="q" placeholder="Entrez un mot-clé..." class="px-4 xl:px-5 py-2 text-sm bg-transparent focus:outline-none focus:ring-0 placeholder-gray-400 text-gray-900 flex-1" style="min-width: 150px; width: 150px;">
-                        <button type="submit" class="px-4 xl:px-5 py-2 text-sm bg-red-500 hover:bg-red-600 text-white font-semibold transition">
-                            Recherche
-                        </button>
-                    </form>
-                    
-                    <!-- Theme Toggle -->
-                    <button id="theme-toggle" class="nav-toggle ml-2 xl:ml-4 focus:outline-none {{ $hasHero ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-red-500' }}">
-                        <i class="fas fa-moon text-base"></i>
-                    </button>
-                </div>
-            </nav>
-            
-            <!-- Mobile Menu -->
-            <div class="lg:hidden hidden bg-white shadow-md" id="mobile-menu">
-                <a href="{{ url('/') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Accueil</a>
-                <a href="{{ route('about') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">À propos</a>
-                <a href="{{ route('services') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Services</a>
-            {{-- Dropdown Menu Mobile - Commenté --}}
-            {{-- <div class="py-2 px-4">
-                <button class="flex items-center justify-between w-full text-gray-700 hover:text-red-500">
-                    <span>Pages</span>
-                    <i class="fas fa-angle-down text-xs"></i>
-                </button>
-                <div class="mt-2 pl-4 space-y-2 hidden" id="mobile-dropdown">
-                    <a href="{{ route('blog') }}" class="block py-2 text-gray-600 hover:text-red-500">Articles de blog</a>
-                    <a href="#" class="block py-2 text-gray-600 hover:text-red-500">Article unique</a>
-                    <a href="#" class="block py-2 text-gray-600 hover:text-red-500">Page 404</a>
-                </div>
-            </div> --}}
-                <a href="{{ route('contact') }}" class="block py-2 px-4 text-gray-700 hover:bg-gray-100 rounded">Contact</a>
-            </div>
-        </div>
-    </header>
+    @include('partials.header')
 
     <!-- Page Content -->
     <main class="{{ $hasHero ? 'pt-0' : 'pt-20' }}">
@@ -187,81 +118,10 @@
     </main>
 
     <!-- Footer -->
-    <footer class="relative bg-black text-white pb-4 mt-24" style="padding-top: 4rem;">
-        <!-- Courbe blanche fixe en haut -->
-        <div class="shape">
-            <svg class="text-black" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 280" preserveAspectRatio="none">
-                <path fill="currentColor" fill-opacity="1" d="M0,160L48,181.3C96,203,192,245,288,261.3C384,277,480,267,576,234.7C672,203,768,149,864,117.3C960,85,1056,75,1152,90.7C1248,107,1344,149,1392,170.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
-            </svg>
-        </div>
-        
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
-                <!-- About Us -->
-                <div>
-                    <h3 class="text-xl font-bold mb-4">À propos de nous</h3>
-                    <p class="text-gray-400 mb-4">Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere.</p>
-                    <div class="flex items-center space-x-4">
-                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-twitter"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-google-plus-g"></i></a>
-                        <a href="#" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-github"></i></a>
-                    </div>
-                </div>
-                
-                <!-- Quick Link -->
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Liens rapides</h4>
-                    <ul class="space-y-2">
-                        <li><a href="{{ route('about') }}" class="text-gray-400 hover:text-white transition">À propos de nous</a></li>
-                        <li><a href="#" class="text-gray-400 hover:text-white transition">Nos clients</a></li>
-                        <li><a href="{{ route('services') }}" class="text-gray-400 hover:text-white transition">Services</a></li>
-                        <li><a href="{{ route('blog') }}" class="text-gray-400 hover:text-white transition">Articles de blog</a></li>
-                        <li><a href="{{ route('contact') }}" class="text-gray-400 hover:text-white transition">Contactez-nous</a></li>
-                    </ul>
-                </div>
-                
-                <!-- Contact Info -->
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Informations de contact</h4>
-                    <address class="not-italic text-gray-400 space-y-2">
-                        <p>10001, 5th Avenue, #32841 block, USA</p>
-                        <p>+1223 456 790</p>
-                        <p>info@example.com</p>
-                        <p>www.example.com</p>
-                    </address>
-                </div>
-                
-                <!-- Newsletter -->
-                <div>
-                    <h4 class="text-lg font-semibold mb-4">Newsletter</h4>
-                    <form class="mb-4">
-                        <div class="flex">
-                            <input type="email" placeholder="Adresse e-mail" class="flex-1 px-4 py-2 text-sm text-gray-900 bg-white border border-gray-300 rounded-l-md focus:outline-none focus:ring-2 focus:ring-red-500 placeholder-gray-500">
-                            <button type="submit" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-r-md transition">
-                                <i class="fas fa-paper-plane"></i>
-                            </button>
-                        </div>
-                    </form>
-                    <p class="text-gray-400 text-sm">Abonnez-vous à notre liste de diffusion et recevez les mises à jour dans votre boîte de réception.</p>
-                </div>
-            </div>
-            
-            <!-- Copyright -->
-            <div class="border-t border-gray-800 mt-8 pt-6 text-center text-gray-500 text-sm">
-                <p>&copy; 2021 Puppy Care. Tous droits réservés.</p>
-            </div>
-        </div>
-        
-        <!-- Scroll to Top Button -->
-        <button id="scroll-top" class="fixed bottom-8 right-8 w-12 h-12 bg-red-500 hover:bg-red-600 text-white rounded-full shadow-lg transition-all duration-300 opacity-0 invisible flex items-center justify-center z-50">
-            <i class="fas fa-arrow-up"></i>
-        </button>
-    </footer>
+        @include('partials.footer')
 
     <!-- Scripts -->
-    <script>
+   <script>
         // Mobile menu toggle
         document.addEventListener('DOMContentLoaded', function() {
             const menuToggle = document.getElementById('navbar-toggle');

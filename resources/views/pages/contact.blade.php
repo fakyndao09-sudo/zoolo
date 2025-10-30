@@ -26,4 +26,112 @@
     </div>
 </section>
 
-<!-- Contact Info Section -->
+<!-- Section Contact Tailwind -->
+<section id="contact" class="py-16 sm:py-20">
+    <div class="container mx-auto px-6 sm:px-8 lg:px-16 xl:px-24">
+        <div class="text-center mb-12">
+            <div class="relative inline-block">
+                <h3 class="text-3xl sm:text-4xl font-extrabold tracking-tight">Contact</h3>
+                <!-- Pattes qui montent au-dessus du titre -->
+                <i class="fas fa-paw text-red-400/90 absolute -top-6 left-1/2 -translate-x-1/2 text-lg rotate-12"></i>
+                <i class="fas fa-paw text-red-400/70 absolute -top-10 left-[54%] text-base -rotate-6"></i>
+                <i class="fas fa-paw text-red-400/50 absolute -top-14 left-[59%] text-sm rotate-12"></i>
+            </div>
+        </div>
+
+        <!-- Cartes d'informations -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            <div class="flex items-start gap-4 p-6 bg-white rounded-xl shadow-sm border border-gray-100">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-indigo-100 text-indigo-600 text-xl shrink-0">
+                    <i class="fas fa-location-dot"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Adresse</h4>
+                    <p class="text-gray-600">Coffee Bean, 343 café Coffee Lane, #2214 Cravel Street, NY, USA</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4 p-6 bg-white rounded-xl shadow-sm border border-gray-100">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 text-xl shrink-0">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Heures d'ouverture</h4>
+                    <p class="text-gray-600">Lundi – Vendredi : 9h - 18h</p>
+                    <p class="text-gray-600">Samedi : 10h - 16h</p>
+                </div>
+            </div>
+            <div class="flex items-start gap-4 p-6 bg-white rounded-xl shadow-sm border border-gray-100">
+                <div class="flex h-12 w-12 items-center justify-center rounded-full bg-rose-100 text-rose-600 text-xl shrink-0">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-1">Contact</h4>
+                    <p class="text-gray-600"><a href="tel:+1212344567" class="hover:text-red-500">+1 (21) 234 4567</a></p>
+                    <p class="text-gray-600"><a href="mailto:info@support.com" class="hover:text-red-500">info@support.com</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spacer before contact form -->
+        <div class="h-12 sm:h-16 lg:h-20"></div>
+
+        <!-- Carte + Formulaire -->
+        <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Carte Google -->
+            <div class="order-2 lg:order-1">
+                <div class="aspect-video w-full overflow-hidden rounded-xl shadow-sm border border-gray-100 h-[410px]">
+                    <iframe class="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3001161.424489281!2d-78.01909140705047!3d42.72866436845163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4ccc4bf0f123a5a9%3A0xddcfc6c1de189567!2sNew%20York%2C%20USA!5e0!3m2!1sfr!2sfr!4v1570786994395!5m2!1sfr!2sfr" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <!-- Formulaire de contact -->
+            <div class="order-1 lg:order-2">
+                @if(session('success'))
+                    <div class="mb-6 rounded-md bg-green-50 p-4 text-green-800 border border-green-200">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                @if ($errors->any())
+                    <div class="mb-6 rounded-md bg-red-50 p-4 text-red-800 border border-red-200">
+                        <ul class="list-disc pl-5 space-y-1">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
+                <form action="#" method="POST" class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                    @csrf
+                    <div class="space-y-5">
+                        <div>
+                            <!-- <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Votre nom</label> -->
+                            <input type="text" id="name" name="name" value="" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Entrez votre nom">
+                        </div>
+                        <div>
+                            <!-- <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Votre adresse e-mail</label> -->
+                            <input type="email" id="email" name="email" value="" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="nom@exemple.com" required>
+                        </div>
+                        <div>
+                            <!-- <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Votre message</label> -->
+                            <textarea id="message" name="message" rows="5" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Écrivez votre message..." required></textarea>
+                        </div>
+                        <div class="text-right">
+                            <button type="submit" class="inline-flex items-center px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-md transition">
+                                Envoyer
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Extra spacer before footer -->
+    <div class="h-12 sm:h-16 lg:h-20"></div>
+    <!-- Spacer before footer -->
+    <div class="h-10 sm:h-12 lg:h-16"></div>
+
+@endsection
