@@ -21,7 +21,7 @@
                     
                     <!-- Search Form -->
                     <form action="#" method="GET" class="flex items-stretch ml-2 xl:ml-4 rounded-full overflow-hidden {{ $hasHero ? 'bg-white border border-white' : 'bg-white border border-gray-300' }} shadow-sm">
-                        <input type="text" name="q" placeholder="Entrez un mot-clé..." class="px-4 xl:px-5 py-2 text-sm bg-transparent focus:outline-none focus:ring-0 placeholder-gray-400 text-gray-900 flex-1" style="min-width: 150px; width: 150px;">
+                        <input type="text" name="q" placeholder="Entrez un mot-clé..." class="px-4 xl:px-5 py-2 text-sm bg-transparent focus:outline-none focus:ring-0 placeholder-gray-400 text-gray-900 flex-1" style="min-width: 200px; width: 150px;">
                         <button type="submit" class="px-4 xl:px-5 py-2 text-sm bg-red-500 hover:bg-red-600 text-white font-semibold transition">
                             Recherche
                         </button>

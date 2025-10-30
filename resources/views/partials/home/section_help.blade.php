@@ -24,7 +24,7 @@
                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-indigo-50 flex items-center justify-center">
                                 <i class="fab fa-medrt text-indigo-500 text-2xl sm:text-3xl"></i>
                             </div>
-                            <h4 class="title-head mt-3 mb-2 font-semibold text-gray-900 text-base sm:text-lg">Diagnostics complets</h4>
+                            <h4 class="title-head mt-3 mb-2 font-semibold text-gray-900 text-base sm:text-lg">Rechercher un petsitter</h4>
                             <p class="text-gray-600 text-sm">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
                         </div>
                         <!-- Item 2 -->
@@ -32,7 +32,7 @@
                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-rose-50 flex items-center justify-center">
                                 <i class="fas fa-medal text-rose-400 text-2xl sm:text-3xl"></i>
                             </div>
-                            <h4 class="title-head mt-3 mb-2 font-semibold text-gray-900 text-base sm:text-lg">Service récompensé</h4>
+                            <h4 class="title-head mt-3 mb-2 font-semibold text-gray-900 text-base sm:text-lg">Communication</h4>
                             <p class="text-gray-600 text-sm">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
                         </div>
                         <!-- Item 3 -->
@@ -40,7 +40,7 @@
                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-green-50 flex items-center justify-center">
                                 <i class="fas fa-bone text-green-500 text-2xl sm:text-3xl"></i>
                             </div>
-                            <h4 class="title-head mt-3 mb-2 font-semibold text-gray-900 text-base sm:text-lg">Élevage canin</h4>
+                            <h4 class="title-head mt-3 mb-2 font-semibold text-gray-900 text-base sm:text-lg">Rencontre</h4>
                             <p class="text-gray-600 text-sm">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
                         </div>
                         <!-- Item 4 -->
@@ -48,7 +48,7 @@
                             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-amber-50 flex items-center justify-center">
                                 <i class="fas fa-paw text-amber-400 text-2xl sm:text-3xl"></i>
                             </div>
-                            <h4 class="title-head mt-3 mb-2 font-semibold text-gray-900 text-base sm:text-lg">Dressage canin</h4>
+                            <h4 class="title-head mt-3 mb-2 font-semibold text-gray-900 text-base sm:text-lg">Choix du petssiter</h4>
                             <p class="text-gray-600 text-sm">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
                         </div>
                     </div>
