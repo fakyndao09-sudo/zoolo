@@ -15,7 +15,7 @@
                 </div>
 
                 <div class="lg:pl-6 order-first lg:order-last">
-                    <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-4">Nous les rendrons vraiment heureux</h3>
+                    <x-title titre="{{ $titleAbout }}" />
                     <p class="text-gray-600 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
 
                     <ul class="mt-6 space-y-3">

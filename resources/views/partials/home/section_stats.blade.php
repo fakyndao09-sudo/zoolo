@@ -3,12 +3,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                 <div>
                     <div class="relative">
-                        <div class="absolute -top-10 left-1 w-24 h-8 pointer-events-none">
-                            <i class="fas fa-paw text-rose-500 text-xl absolute bottom-0 left-0 rotate-6"></i>
-                            <i class="fas fa-paw text-rose-400 text-lg absolute top-3 left-6 -rotate-6"></i>
-                            <i class="fas fa-paw text-rose-300 text-base absolute -top-1 left-12 rotate-3"></i>
-                        </div>
-                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-2">Nos activités et notre expérience</h3>
+                        <x-title titre="{{ $titleStat }}" />
                     </div>
                     <p class="text-gray-600">Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
 
