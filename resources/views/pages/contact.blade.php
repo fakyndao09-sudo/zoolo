@@ -72,20 +72,16 @@
             </div>
         </div>
 
-        <!-- Spacer before contact form -->
-        <div class="h-12 sm:h-16 lg:h-20"></div>
 
+
+        <!-- Spacer before contact form -->
+        <div class="h-8 sm:h-8 lg:h-12"></div>
         <!-- Carte + Formulaire -->
-        <div class="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="mt-12">
             <!-- Carte Google -->
-            <div class="order-2 lg:order-1">
-                <div class="aspect-video w-full overflow-hidden rounded-xl shadow-sm border border-gray-100 h-[410px]">
-                    <iframe class="w-full h-full" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3001161.424489281!2d-78.01909140705047!3d42.72866436845163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4ccc4bf0f123a5a9%3A0xddcfc6c1de189567!2sNew%20York%2C%20USA!5e0!3m2!1sfr!2sfr!4v1570786994395!5m2!1sfr!2sfr" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-            </div>
 
             <!-- Formulaire de contact -->
-            <div class="order-1 lg:order-2">
+            <div class="max-w-3xl mx-auto">
                 @if(session('success'))
                     <div class="mb-6 rounded-md bg-green-50 p-4 text-green-800 border border-green-200">
                         {{ session('success') }}
@@ -102,23 +98,39 @@
                     </div>
                 @endif
 
-                <form action="#" method="POST" class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 sm:p-8">
+                <div class="text-center mb-6 sm:mb-8">
+                    <h4 class="text-xl sm:text-2xl font-extrabold tracking-tight mb-1">Envoyez-nous un message</h4>
+                     <div class="h-2 sm:h-2 lg:h-12"></div>
+                    <p class="text-gray-600">Une question, une demande de devis ou un simple bonjour ? Remplissez le formulaire ci-dessous.</p>
+                </div>
+
+                <form action="{{ route('contact.send') }}" method="POST" class="relative bg-white rounded-3xl shadow-xl ring-1 ring-red-100 p-6 sm:p-8">
+                    <div class="absolute inset-x-0 top-0 h-1 rounded-t-3xl bg-gradient-to-r from-rose-500 via-red-500 to-amber-400"></div>
                     @csrf
-                    <div class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                         <div>
-                            <!-- <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Votre nom</label> -->
-                            <input type="text" id="name" name="name" value="" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Entrez votre nom">
+                            <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Votre nom</label>
+                            <input type="text" id="name" name="name" value="" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-gray-50 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Entrez votre nom">
                         </div>
                         <div>
-                            <!-- <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Votre adresse e-mail</label> -->
-                            <input type="email" id="email" name="email" value="" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="nom@exemple.com" required>
+                            <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Votre adresse e-mail</label>
+                            <input type="email" id="email" name="email" value="" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-gray-50 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="nom@exemple.com" required>
                         </div>
                         <div>
-                            <!-- <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Votre message</label> -->
-                            <textarea id="message" name="message" rows="5" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Écrivez votre message..." required></textarea>
+                            <label for="subject" class="block text-sm font-medium text-gray-700 mb-1">Sujet</label>
+                            <input type="text" id="subject" name="subject" value="" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-gray-50 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Sujet (optionnel)">
                         </div>
-                        <div class="text-right">
-                            <button type="submit" class="inline-flex items-center px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-md transition">
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Téléphone</label>
+                            <input type="tel" id="phone" name="phone" value="" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-gray-50 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Téléphone (optionnel)">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Votre message</label>
+                            <textarea id="message" name="message" rows="6" class="block w-full px-4 py-3 text-gray-900 placeholder-gray-400 bg-gray-50 border border-gray-200 rounded-xl shadow-sm focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Écrivez votre message..." required></textarea>
+                        </div>
+                        <div class="sm:col-span-2 flex items-center justify-between">
+                            <p class="text-sm text-gray-500">Nous répondons sous 24h ouvrées.</p>
+                            <button type="submit" class="inline-flex items-center px-6 py-3 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-xl shadow-sm transition">
                                 Envoyer
                             </button>
                         </div>

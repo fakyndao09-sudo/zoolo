@@ -15,22 +15,22 @@
                     <div class="grid grid-cols-2 gap-4 mt-6">
                         <!-- Stat 1 -->
                         <div class="rounded-xl p-5 text-white" style="background-color:#6366f1;">
-                            <div class="text-3xl font-extrabold">630 <span class="align-top text-lg">+</span></div>
+                            <div class="text-3xl font-extrabold"><span data-count-to="630">0</span> <span class="align-top text-lg">+</span></div>
                             <div class="uppercase tracking-wide text-[11px] opacity-90 mt-1">Clients heureux</div>
                         </div>
                         <!-- Stat 2 -->
                         <div class="rounded-xl p-5 text-white" style="background-color:#10b981;">
-                            <div class="text-3xl font-extrabold">80 <span class="align-top text-lg">+</span></div>
+                            <div class="text-3xl font-extrabold"><span data-count-to="80">0</span> <span class="align-top text-lg">+</span></div>
                             <div class="uppercase tracking-wide text-[11px] opacity-90 mt-1">Professionnels</div>
                         </div>
                         <!-- Stat 3 -->
                         <div class="rounded-xl p-5 text-white" style="background-color:#f43f5e;">
-                            <div class="text-3xl font-extrabold">820 <span class="align-top text-lg">+</span></div>
+                            <div class="text-3xl font-extrabold"><span data-count-to="820">0</span> <span class="align-top text-lg">+</span></div>
                             <div class="uppercase tracking-wide text-[11px] opacity-90 mt-1">Animaux adoptés</div>
                         </div>
                         <!-- Stat 4 -->
                         <div class="rounded-xl p-5 text-white" style="background-color:#f59e0b;">
-                            <div class="text-3xl font-extrabold">90 <span class="align-top text-lg">+</span></div>
+                            <div class="text-3xl font-extrabold"><span data-count-to="90">0</span> <span class="align-top text-lg">+</span></div>
                             <div class="uppercase tracking-wide text-[11px] opacity-90 mt-1">Récompenses</div>
                         </div>
                     </div>
