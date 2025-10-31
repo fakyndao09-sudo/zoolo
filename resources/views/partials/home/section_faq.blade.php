@@ -47,12 +47,7 @@
 
                 <!-- Col droite: Texte -->
                 <div class="order-first lg:order-last relative">
-                    <div class="absolute -top-4 right-0 flex items-center gap-1 text-rose-500">
-                        <i class="fas fa-paw text-xs opacity-70"></i>
-                        <i class="fas fa-paw text-sm opacity-80 -translate-y-0.5"></i>
-                        <i class="fas fa-paw text-base"></i>
-                    </div>
-                    <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 mb-4">Nous travaillons pour la communauté</h3>
+                    <x-title titre="{{ $titleFaq }}" />
                     <p class="text-gray-600 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
                     <p class="mt-2 mb-6 text-gray-600 leading-relaxed">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p>
 

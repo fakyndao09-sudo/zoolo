@@ -6,7 +6,7 @@
                     <i class="fas fa-paw text-sm opacity-80 -translate-y-0.5"></i>
                     <i class="fas fa-paw text-base"></i>
                 </div>
-                <h3 class="text-center text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Derniers articles du blog</h3>
+                <h3 class="text-center text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">{{ $titleBlog }}</h3>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

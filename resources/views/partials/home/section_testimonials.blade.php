@@ -3,12 +3,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                 <div>
                     <div class="relative mb-4">
-                        <div class="absolute -top-6 left-0 flex items-center gap-1 text-rose-500">
-                            <i class="fas fa-paw text-xs opacity-70"></i>
-                            <i class="fas fa-paw text-sm opacity-80 -translate-y-0.5"></i>
-                            <i class="fas fa-paw text-base"></i>
-                        </div>
-                        <h3 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900">Ce que nos clients pensent de nous</h3>
+                        <x-title titre="{{ $titleTestimonial }}" />
                     </div>
                     <div id="testimonialsSlider" class="relative">
                         <!-- Slides -->

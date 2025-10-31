@@ -1,4 +1,13 @@
 @extends('layouts.app')
+<?php 
+    $titleHelp = "Comment pouvons‑nous vous aider efficacement"; 
+    $titleAbout = "Nous les rendrons vraiment heureux";
+    $titleFaq = "Nous travaillons pour la communauté";
+    $titleStat = "Nos activités et notre expérience";
+    $titleBlog = "Derniers articles du blog";
+    $titleTestimonial = "Ce que nos clients pensent de nous";
+    
+?>
 
 @section('title', 'Accueil - Puppy Care')
 
@@ -94,15 +103,15 @@
 <!-- SECTION: Hero Slider - END -->
  
     <!-- SECTION: Aide - START -->
-        @include('partials.home.section_help')
+        @include('partials.home.section_help', array('titleHelp'=>$titleHelp))
     <!-- SECTION: Aide - END -->
 
     <!-- SECTION: About - START -->
-        @include('partials.home.section_about')
+        @include('partials.home.section_about', array('titleAbout'=>$titleAbout))
     <!-- SECTION: About - END -->
     
     <!-- SECTION: FAQ - START -->
-        @include('partials.home.section_faq')
+        @include('partials.home.section_faq', array('titleFaq'=>$titleFaq))
     <!-- SECTION: FAQ - END -->
 
     <!-- SECTION: Services Grid - START -->
@@ -111,16 +120,16 @@
 
 
      <!-- SECTION: Stats - START -->
-        @include('partials.home.section_stats')
+        @include('partials.home.section_stats', array('titleStat'=>$titleStat)), 
 
       <!-- SECTION: Stats - END -->
 
     <!-- SECTION: Blog - START -->
-        @include('partials.home.section_blog')
+        @include('partials.home.section_blog', array('titleBlog'=>$titleBlog))
     <!-- SECTION: Blog - END -->
 
     <!-- SECTION: Témoignages - START -->
-        @include('partials.home.section_testimonials')
+        @include('partials.home.section_testimonials', array('titleTestimonial'=>$titleTestimonial))
     <!-- SECTION: Témoignages - END -->
 
    
