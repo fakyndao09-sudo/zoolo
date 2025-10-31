@@ -294,6 +294,35 @@
     }
 
     // Mobile menu is handled globally in the layout script
+    const statsSection = document.getElementById('stats');
+    const counters = Array.from(document.querySelectorAll('[data-count-to]'));
+    function animateCount(el, to, duration) {
+        const start = 0;
+        const startTime = performance.now();
+        const d = duration || 1500;
+        function tick(now) {
+            const p = Math.min((now - startTime) / d, 1);
+            const value = Math.floor(start + (to - start) * p);
+            el.textContent = value.toString();
+            if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+    }
+    if (statsSection && counters.length) {
+        const once = { once: true };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    counters.forEach((el) => {
+                        const to = parseInt(el.getAttribute('data-count-to') || '0', 10);
+                        animateCount(el, to, 1500);
+                    });
+                    observer.unobserve(statsSection);
+                }
+            });
+        }, { threshold: 0.2 });
+        observer.observe(statsSection, once);
+    }
         });
     </script>
     @endpush
